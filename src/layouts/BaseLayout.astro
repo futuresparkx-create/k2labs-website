@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Chat from "../components/Chat.astro";
 import Disclosure from "../components/Disclosure.astro";
+import Tour from "../components/Tour.astro";
 
 interface Props {
   title?: string;
@@ -143,5 +144,6 @@ const xDefault = site ? toAbsolute(pagePath === "" ? "/" : `${pagePath}/`) : und
     </footer>
 
     <Chat locale={locale} />
+    <Tour locale={locale} />
   </body>
 </html>

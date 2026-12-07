@@ -37,3 +37,10 @@ This file is the agent entry point. Machine-readable action manifest:
 - All internal paths carry the `/k2labs-website` base (GitHub Pages project site).
 - Tamil pages mirror English under `/ta/…`; language switcher in the header.
 - Site is static Astro; served locally by symlinking `dist` as `k2labs-website` and running `python3 -m http.server`.
+## Site tour (narrative layer)
+
+The website is also a guided narrative: 8 chapters (Home → Story → Vision →
+Mission → Labs → Courses → Enroll → Contact), 15 captioned beats, EN+TA.
+The beat script is public/tour/tour.json (fetch it for the plain-text
+narration). The docked player bar is chrome only — every page is fully
+readable without JavaScript; the tour never gates content.

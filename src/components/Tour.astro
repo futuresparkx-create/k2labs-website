@@ -1,0 +1,31 @@
+---
+/**
+ * Site tour — the narrative spine. One beat script (public/tour/tour.json)
+ * covers every chapter; this bar is docked on every page via BaseLayout and
+ * the engine (public/tour/tour.js) advances beats with captions inside the
+ * bar, spotlighting page targets, and hands off across page boundaries.
+ */
+interface Props {
+  locale?: "en" | "ta";
+}
+
+const { locale = "en" } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const isTa = locale === "ta";
+---
+
+<div class="tour" data-locale={locale} data-base={base} role="region" aria-label={isTa ? "சைட் பயணம்" : "Site tour"}>
+  <div class="tour-caption tour-empty" aria-live="polite"></div>
+  <div class="tour-controls">
+    <button class="tour-play" aria-pressed="false">{isTa ? "▶ பயணம்" : "▶ Play tour"}</button>
+    <button class="tour-prev" aria-label={isTa ? "முந்தையது" : "Previous"}>◀</button>
+    <button class="tour-next" aria-label={isTa ? "அடுத்தது" : "Next"}>▶</button>
+    <select class="tour-chapter" aria-label={isTa ? "அத்தியாயம்" : "Chapter"}></select>
+    <input class="tour-scrub" type="range" min="0" max="0" value="0" aria-label={isTa ? "பயண நேரம்" : "Tour progress"}/>
+    <span class="tour-count">0 / 0</span>
+    <button class="tour-cc" aria-pressed="true" title={isTa ? "வரலாறுகள்" : "Captions"}>CC</button>
+    <button class="tour-exit" aria-label={isTa ? "பயணத்தை வெளியேற்று" : "Exit tour"}>✕</button>
+  </div>
+</div>
+
+<script is:inline src={`${base}/tour/tour.js?v=2027.1`} defer></script>
