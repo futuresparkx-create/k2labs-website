@@ -36,6 +36,9 @@ const otherLocaleHref = isTa
   : `${baseTrim}/ta${currentPageStripped ? `${currentPageStripped}/` : "/"}`;
 
 // --- Localized strings (language-switcher + nav + footer) ───────────────
+// Menu order = tour traversal order: Story → Vision → Mission → Labs →
+// Courses → Ethics → Enroll → Contact (Contact rendered after the Enroll
+// button so the header reads in journey order).
 const NAV = [
   { path: "/story", en: "Story", ta: "கதை" },
   { path: "/vision", en: "Vision", ta: "பார்வை" },
@@ -43,7 +46,6 @@ const NAV = [
   { path: "/labs", en: "Labs", ta: "ஆய்வகங்கள்" },
   { path: "/courses", en: "Courses", ta: "பாடங்கள்" },
   { path: "/ethics", en: "Ethics", ta: "நெறிமுறைகள்" },
-  { path: "/contact", en: "Contact", ta: "தொடர்பு" },
 ];
 const ENROLL_LABEL = isTa ? "பதிவு" : "Enroll";
 const TOGGLE_LABEL = isTa ? "ஆங்கிலம்" : "தமிழ்";
@@ -109,6 +111,13 @@ const xDefault = site ? toAbsolute(pagePath === "" ? "/" : `${pagePath}/`) : und
             aria-current={currentPageStripped === "/enroll" ? "page" : undefined}
           >
             {ENROLL_LABEL}
+          </a>
+          <a
+            href={href("/contact")}
+            class={`nav-link whitespace-nowrap${currentPageStripped === "/contact" ? " active" : ""}`}
+            aria-current={currentPageStripped === "/contact" ? "page" : undefined}
+          >
+            {isTa ? "தொடர்பு" : "Contact"}
           </a>
           <a
             href={otherLocaleHref}

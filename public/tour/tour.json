@@ -51,6 +51,13 @@
       ]
     },
     {
+      "key": "ethics", "path": "/ethics/",
+      "name": { "en": "Ethics", "ta": "நெறிமுறைகள்" },
+      "beats": [
+        { "target": "h1", "dur": 7, "en": "Ethics is the pause before the finish line: knowledge multiplied through responsible action, built for communities and deployed responsibly.", "ta": "நெறிமுறைகள் முடிவுகோட்டிற்கு முந்திய ஒய்வு: பொறுப்பான செயலின் மூலம் அறிவு பெருகுவது, சமூகங்களுக்காக உருவாக்கப்பட்டு பொறுப்புடன் நிறுத்தப்படும்." }
+      ]
+    },
+    {
       "key": "enroll", "path": "/enroll/",
       "name": { "en": "Enroll", "ta": "சேரவும்" },
       "beats": [
