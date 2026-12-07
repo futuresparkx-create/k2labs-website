@@ -142,7 +142,11 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      // Only hijack Space/Enter/arrows when focus is on the page body.
+      // Focused buttons/links get their native activation instead —
+      // otherwise Space on a focused Captions button double-fires:
+      // native click toggles captions AND this handler toggles playback.
+      if (e.target && e.target.closest && e.target.closest("button, a, input, textarea, select, [contenteditable]")) return;
       if (e.key === " " || e.key === "Enter") { e.preventDefault(); playBtn?.click(); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); prevBtn?.click(); }
       else if (e.key === "ArrowRight") { e.preventDefault(); nextBtn?.click(); }
