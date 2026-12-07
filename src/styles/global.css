@@ -140,6 +140,13 @@ body { padding-top: var(--header-h); }
 .site-nav .nav-link:focus{
   color: #F26522;
 }
+/* active chapter — follows the page (and the tour as it moves) */
+.site-nav .nav-link.active{
+  color: #F26522;
+}
+.site-nav .nav-link.active::after{
+  transform: scaleX(1);
+}
 
 /* Tamil support */
 html[lang="ta"] {

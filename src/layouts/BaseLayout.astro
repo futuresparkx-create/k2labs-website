@@ -95,13 +95,18 @@ const xDefault = site ? toAbsolute(pagePath === "" ? "/" : `${pagePath}/`) : und
       <div class="max-w-6xl mx-auto px-6 py-3 flex justify-between items-center gap-4">
         <nav class="site-nav nav-scroll flex items-center gap-4 md:gap-5 text-base md:text-lg">
           {NAV.map((item) => (
-            <a href={href(item.path)} class="nav-link whitespace-nowrap">
+            <a
+              href={href(item.path)}
+              class={`nav-link whitespace-nowrap${currentPageStripped === item.path ? " active" : ""}`}
+              aria-current={currentPageStripped === item.path ? "page" : undefined}
+            >
               {isTa ? item.ta : item.en}
             </a>
           ))}
           <a
             href={href("/enroll")}
-            class="whitespace-nowrap rounded-md bg-brand-orange px-3.5 py-2 text-brand-dark font-extrabold hover:bg-brand-off"
+            class={`whitespace-nowrap rounded-md px-3.5 py-2 font-extrabold hover:bg-brand-off${currentPageStripped === "/enroll" ? " bg-brand-off text-brand-dark ring-2 ring-brand-orange" : " bg-brand-orange text-brand-dark"}`}
+            aria-current={currentPageStripped === "/enroll" ? "page" : undefined}
           >
             {ENROLL_LABEL}
           </a>
