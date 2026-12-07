@@ -57,3 +57,23 @@ Motion: respect `prefers-reduced-motion` (see `.exp` engine styles).
 - Preview: `npm run build`, then symlink `dist` as a directory named `k2labs-website`
   and serve the parent (`python3 -m http.server 8766`) — serving `dist` at root breaks assets.
 - Deploys: `origin` = Gitea on ai-lab (192.168.18.240), `github` = GitHub Pages.
+## Performance & caching (polish pass)
+
+- **Fonts self-hosted** — `public/fonts/`: Nunito variable (latin, 39K) + Noto Sans Tamil
+  variable (tamil + latin subsets, unicode-range split). `BaseLayout.astro` preloads them
+  (Tamil pair only on TA pages). No Google Fonts round-trips.
+- **K2Cache** — `public/cache/k2cache.js` (defer, ~2K): IndexedDB `k2labs-cache` / store
+  `files`, `fetchJson(url, ttl)` = stale-while-revalidate. Consumers: `tour.js`
+  (beat script) and `chat.js` (knowledge base). Cache keys include the `?v=` param, so a
+  content bump (`tour.json?v=4`) invalidates HTTP *and* IndexedDB in one move.
+- **KB is data, not code** — `public/data/kb.json` (13 EN + 13 TA entries, tag-indexed),
+  lazy-loaded on first question; chat.js dropped 19.2K → 13.1K.
+- **Beat audio on demand** — exp `engine.js` sets `preload="none"` and loads the beat in
+  `startAt`; ~1.4 MB of scene audio no longer downloads up front.
+- **Mobile header** — ≤768px the nav flex-wraps into rows (no hidden horizontal swipe);
+  `--header-h` is measured at runtime so padding always matches.
+- **gh-pages backup dance (safe order)** — move `node_modules` and `dist` aside →
+  `git checkout --orphan` → `git rm -rqf .` → `cp -R dist/. .` → `git add -A` → commit →
+  `push -f github <tmp>:gh-pages` → `checkout main` → move deps back. `git rm -rqf .`
+  deletes `.gitignore` from the worktree; without deps moved aside first, `add -A`
+  commits node_modules into the branch.
