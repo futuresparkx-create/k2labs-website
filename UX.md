@@ -77,3 +77,9 @@ Motion: respect `prefers-reduced-motion` (see `.exp` engine styles).
   `push -f github <tmp>:gh-pages` → `checkout main` → move deps back. `git rm -rqf .`
   deletes `.gitignore` from the worktree; without deps moved aside first, `add -A`
   commits node_modules into the branch.
+- **Focus, motion, touch** — one global `:focus-visible` brand ring for every focusable
+  control (component rules still win); `scroll-behavior: smooth` moved behind
+  `prefers-reduced-motion: no-preference`; `@media (pointer: coarse)` gives dock buttons
+  and the chat input/send ≥40–44px hit areas; `@media (max-height: 480px)` (landscape
+  phones) clamps the chat log to 32vh, re-anchors the widget above the dock, and lets the
+  tour controls scroll instead of wrapping the dock taller.

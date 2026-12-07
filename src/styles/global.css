@@ -31,8 +31,13 @@
 
 /* K2Labs brand base — navy/orange/sky on dark, Nunito type */
 html {
-  scroll-behavior: smooth;
   font-size: 18px;
+}
+/* smooth scrolling is a preference, not a right — opt out on reduce */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @layer base {
@@ -160,6 +165,19 @@ body { padding-top: var(--header-h); }
 }
 .site-nav .nav-link.active::after{
   transform: scaleX(1);
+}
+
+/* keyboard parity: every focusable control gets the brand ring
+   (component rules with higher specificity still win) */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible{
+  outline: 2px solid #F26522;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 /* Tamil support */
@@ -321,4 +339,14 @@ body.has-tour { padding-bottom: 96px; }
   .tour-controls { gap: 6px; }
   .tour button, .tour select { padding: 5px 9px; font-size: 12px; }
   .tour-chapter { max-width: 120px; }
+}
+/* touch targets: ≥40px for the dock controls on coarse pointers */
+@media (pointer: coarse) {
+  .tour button, .tour select { min-height: 40px; }
+}
+/* short viewports (landscape phones): the dock must not eat the page */
+@media (max-height: 480px) {
+  body.has-tour { padding-bottom: 84px; }
+  .tour-caption { font-size: 13px; }
+  .tour-controls { flex-wrap: nowrap; overflow-x: auto; }
 }
