@@ -63,19 +63,24 @@
   .stage .pulse, .stage .bob, .stage .sway { animation: none; }
 }
 
-/* player bar */
+/* player frame — captions live INSIDE the player (like a video player:
+   the caption track is media chrome, not a separate strip) */
 .player {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  display: block;
   margin-top: 14px;
-  padding: 10px 14px;
   background: #07101f;
   border: 1px solid #1D2E6E;
   border-radius: 12px;
   color: #F5F3EE;
   font: 14px/1 "Nunito", system-ui, sans-serif;
+  overflow: hidden;
+}
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
 }
 .player button {
   border: 1px solid #1D2E6E;
@@ -102,20 +107,22 @@
 .exp-time { font-variant-numeric: tabular-nums; color: #9ca3af; }
 .exp-captions[aria-pressed="false"] { opacity: 0.55; }
 
-/* caption strip — brand paper narration */
+/* caption track — inset subtitle row inside the player frame */
 .caption-bar {
-  margin-top: 14px;
+  margin: 0;
   padding: 14px 18px;
   background: #F5F3EE;
-  border: 1px solid #D9DEE8;
+  border: none;
   border-left: 5px solid #F26522;
-  border-radius: 10px;
+  border-bottom: 1px solid #1D2E6E;
+  border-radius: 0;
   color: #07101f;
   font: 17px/1.55 "Nunito", system-ui, sans-serif;
   font-style: italic;
   font-weight: 600;
 }
-.caption-bar.captions-off { visibility: hidden; }
+.caption-bar:empty { display: none; }
+.caption-bar.captions-off { display: none; }
 
 /* interactive stops */
 .checks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
