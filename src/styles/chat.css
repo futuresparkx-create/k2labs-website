@@ -1,9 +1,9 @@
-/* Floating K2Labs assistant */
+/* Glass assistant popup — opened from the tour toolbar (💬 Ask) */
 .chat-widget {
   position: fixed;
   right: 18px;
-  bottom: 18px;
-  z-index: 60;
+  bottom: 96px;
+  z-index: 75;
   font-family: "Nunito", system-ui, sans-serif;
 }
 .chat-toggle {
@@ -22,12 +22,13 @@
 .chat-toggle:hover { background: #1D2E6E; }
 .chat-toggle:focus-visible { outline: 2px solid #F26522; outline-offset: 3px; }
 .chat-panel {
-  width: min(360px, calc(100vw - 32px));
-  margin-top: 10px;
-  background: #07101f;
-  border: 1px solid #1D2E6E;
-  border-radius: 14px;
-  box-shadow: 0 18px 50px rgba(7, 16, 31, .6);
+  width: min(400px, calc(100vw - 32px));
+  background: rgba(9, 17, 36, 0.68);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(245, 243, 238, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
   overflow: hidden;
 }
 .chat-head {
@@ -36,7 +37,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 12px 14px;
-  background: #1D2E6E;
+  background: rgba(29, 46, 110, 0.55);
   border-bottom: 2px solid #F26522;
   color: #F5F3EE;
   font-weight: 800;
@@ -52,8 +53,8 @@
   font-size: 14px;
   line-height: 1.45;
 }
-.chat-msg { border-radius: 10px; padding: 9px 12px; background: #0b1a33; color: #F5F3EE; }
-.chat-msg.user { background: #1D2E6E; }
+.chat-msg { border-radius: 10px; padding: 9px 12px; background: rgba(11, 26, 51, 0.55); color: #F5F3EE; }
+.chat-msg.user { background: rgba(29, 46, 110, 0.7); }
 .chat-msg.assistant { border-left: 3px solid #F26522; }
 .chat-msg.system { color: #9ca3af; font-size: 12px; }
 .chat-status { padding: 0 14px 8px; color: #9ca3af; font-size: 12px; }
@@ -80,7 +81,7 @@
 }
 .chat-form button:disabled { opacity: .55; cursor: wait; }
 @media (max-width: 640px) {
-  .chat-widget { right: 12px; bottom: 12px; }
+  .chat-widget { right: 12px; bottom: 150px; }
   .chat-panel { width: calc(100vw - 24px); }
 }
 

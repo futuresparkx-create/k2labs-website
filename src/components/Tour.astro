@@ -23,7 +23,9 @@ const isTa = locale === "ta";
     <select class="tour-chapter" aria-label={isTa ? "அத்தியாயம்" : "Chapter"}></select>
     <input class="tour-scrub" type="range" min="0" max="0" value="0" aria-label={isTa ? "பயண நேரம்" : "Tour progress"}/>
     <span class="tour-count">0 / 0</span>
+    <button class="tour-audio" aria-pressed="false" aria-label={isTa ? "ஒலி" : "Sound"} title={isTa ? "ஒலி" : "Sound"}>🔇</button>
     <button class="tour-cc" aria-pressed="true" title={isTa ? "வரலாறுகள்" : "Captions"}>CC</button>
+    <button class="tour-chat" aria-expanded="false" title={isTa ? "K2Labs உதவி" : "Ask K2Labs"}>💬 {isTa ? "கேள்" : "Ask"}</button>
     <button class="tour-exit" aria-label={isTa ? "பயணத்தை வெளியேற்று" : "Exit tour"}>✕</button>
   </div>
 </div>

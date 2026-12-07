@@ -240,18 +240,6 @@ const L = locale === "ta"
       )}
     </div>
 
-    <div class="player">
-      <div class="caption-bar" aria-live="polite"></div>
-      <div class="player-controls">
-        <button class="exp-play" aria-pressed="false">▶ Play</button>
-        <button class="exp-prev">◀ Prev</button>
-        <button class="exp-next">Next ▶</button>
-        <input class="exp-scrub" type="range" min="0" max="100" value="0" aria-label="Timeline"/>
-        <span class="exp-time">0:00 / 0:00</span>
-        <button class="exp-captions" aria-pressed="true">Captions</button>
-      </div>
-    </div>
-
     {slug === "labs" && (
       <div class="checks">
         <button class="check" data-reveal="#ans1" aria-expanded="false">{L.q1}</button>

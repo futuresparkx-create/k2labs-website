@@ -345,17 +345,22 @@ async function ask(query) {
   }
 }
 
-toggle.addEventListener("click", () => {
-  const open = panel.hidden;
+// Open/close: the tour toolbar's 💬 button dispatches k2-chat-toggle;
+// a legacy .chat-toggle bubble still works when present.
+const setChatOpen = (open) => {
   panel.hidden = !open;
-  toggle.setAttribute("aria-expanded", String(open));
+  toggle?.setAttribute("aria-expanded", String(open));
+  document.querySelector(".tour-chat")?.setAttribute("aria-expanded", String(open));
   if (open) {
     input.focus();
     if (!log.children.length) {
       addMessage("system", L.hello);
     }
   }
-});
+};
+
+document.addEventListener("k2-chat-toggle", () => setChatOpen(panel.hidden));
+toggle?.addEventListener("click", () => setChatOpen(panel.hidden));
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();

@@ -172,6 +172,18 @@
       });
     });
 
+    /* Public API for the site tour (single-player model): the stage stays
+     * as pure visual; the docked tour bar is the only player. */
+    window.__k2Exp = {
+      slug,
+      lang,
+      get count() { return beats.length; },
+      stageOnly: (i) => setStage(Math.max(0, Math.min(i, beats.length - 1))),
+      play: (i) => startAt(Math.max(0, Math.min(i, beats.length - 1)), 0),
+      pause: () => stopAll(),
+      isPlaying: () => playing,
+    };
+
     fetch(`${BASE}/exp/${slug}/${lang}/config.json`)
       .then((r) => r.json())
       .then((cfg) => {
@@ -190,6 +202,7 @@
 
 
         if (slider) { slider.max = String(total); slider.value = "0"; }
+        document.dispatchEvent(new CustomEvent("k2exp:ready", { detail: { slug, count: beats.length } }));
 
         const saved = Number(localStorage.getItem(storeKey) || 0);
         if (saved > 0 && saved < total) {

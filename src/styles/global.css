@@ -242,8 +242,7 @@ html[lang="ta"] .prose {
 .tour-cc[aria-pressed="false"] { opacity: 0.55; }
 .tour-exit { margin-left: auto; }
 body.has-tour { padding-bottom: 96px; }
-/* keep the Ask K2Labs launcher above the dock */
-.chat-widget { bottom: 88px; }
+/* the chat popup anchors itself above the dock (see chat.css) */
 /* spotlight: the beat's target element */
 .tour-spot {
   outline: 2px solid #F26522;
@@ -256,5 +255,4 @@ body.has-tour { padding-bottom: 96px; }
   .tour-controls { gap: 6px; }
   .tour button, .tour select { padding: 5px 9px; font-size: 12px; }
   .tour-chapter { max-width: 120px; }
-  .chat-widget { bottom: 120px; }
 }

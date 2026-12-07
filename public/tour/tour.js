@@ -21,6 +21,8 @@
   const countEl = bar.querySelector(".tour-count");
   const chapSel = bar.querySelector(".tour-chapter");
   const ccBtn = bar.querySelector(".tour-cc");
+  const audioBtn = bar.querySelector(".tour-audio");
+  const chatBtn = bar.querySelector(".tour-chat");
   const exitBtn = bar.querySelector(".tour-exit");
 
   let chapters = [];
@@ -28,10 +30,23 @@
   let cur = { ci: -1, bi: 0 };
   let playing = false;
   let captionsOn = true;
+  let audioOn = false;
   let timer = null;
 
+  // chapters whose stage the tour drives through the exp engine API
+  const SCENES = ["home", "vision", "labs"];
+
+  const syncExp = (withAudio) => {
+    const exp = window.__k2Exp;
+    if (!exp) return;
+    if (!SCENES.includes(chapters[cur.ci]?.key)) { exp.pause(); return; }
+    const i = Math.min(cur.bi, Math.max(0, exp.count - 1));
+    if (withAudio && audioOn) exp.play(i);
+    else { exp.pause(); exp.stageOnly(i); }
+  };
+
   const save = () => {
-    try { localStorage.setItem(STORE, JSON.stringify({ key: chapters[cur.ci]?.key, bi: cur.bi, playing, captions: captionsOn })); } catch (e) {}
+    try { localStorage.setItem(STORE, JSON.stringify({ key: chapters[cur.ci]?.key, bi: cur.bi, playing, captions: captionsOn, audio: audioOn })); } catch (e) {}
   };
   const load = () => {
     try { return JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { return null; }
@@ -98,12 +113,13 @@
     spotlight(beat.target);
     renderUI();
     save();
+    syncExp(playing);
     if (playing || autoplay) {
       timer = setTimeout(() => {
         if (bi + 1 < chapters[ci].beats.length) runBeat(ci, bi + 1, true);
         else if (ci + 1 < chapters.length) {
           // cross-page handoff: mark playing before we leave
-          try { localStorage.setItem(STORE, JSON.stringify({ key: chapters[ci].key, bi: cur.bi, playing: true, captions: captionsOn })); } catch (e) {}
+          try { localStorage.setItem(STORE, JSON.stringify({ key: chapters[ci].key, bi: cur.bi, playing: true, captions: captionsOn, audio: audioOn })); } catch (e) {}
           location.href = chapterUrl(ci + 1);
         }
         else { playing = false; renderUI(); save(); setCaption("Tour complete — welcome aboard. ✦"); spotlight(null); }
@@ -116,7 +132,7 @@
     if (cur.ci < 0) cur = { ci: Math.max(0, pageKey()), bi: 0 };
     runBeat(cur.ci, cur.bi, true);
   };
-  const pause = () => { playing = false; stopTimer(); renderUI(); save(); };
+  const pause = () => { playing = false; stopTimer(); if (window.__k2Exp) window.__k2Exp.pause(); renderUI(); save(); };
 
   playBtn?.addEventListener("click", () => (playing ? pause() : play()));
   prevBtn?.addEventListener("click", () => {
@@ -149,6 +165,18 @@
     setCaption(captionsOn && cur.ci >= 0 ? chapters[cur.ci].beats[cur.bi][LOCALE] : "");
     save();
   });
+  audioBtn?.addEventListener("click", () => {
+    audioOn = !audioOn;
+    audioBtn.setAttribute("aria-pressed", String(audioOn));
+    audioBtn.textContent = audioOn ? "🔊" : "🔇";
+    save();
+    syncExp(playing);
+  });
+  chatBtn?.addEventListener("click", () => {
+    document.dispatchEvent(new CustomEvent("k2-chat-toggle"));
+  });
+  // the exp engine may finish loading its config after us — re-sync then
+  document.addEventListener("k2exp:ready", () => syncExp(playing));
   exitBtn?.addEventListener("click", () => {
     pause();
     try { localStorage.removeItem(STORE); } catch (e) {}
@@ -183,6 +211,11 @@
       if (saved && typeof saved.captions === "boolean") {
         captionsOn = saved.captions;
         ccBtn?.setAttribute("aria-pressed", String(captionsOn));
+      }
+      if (saved && typeof saved.audio === "boolean") {
+        audioOn = saved.audio;
+        audioBtn?.setAttribute("aria-pressed", String(audioOn));
+        if (audioBtn) audioBtn.textContent = audioOn ? "🔊" : "🔇";
       }
       if (handoff) {
         // arrived from another page's last beat: resume this chapter
