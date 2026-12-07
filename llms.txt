@@ -1,0 +1,46 @@
+# K2Labs — Knowledge to Action
+
+> K2Labs is a research-first community lab in Kadayam, Tenkasi (Tier-3 India).
+> It upskills communities in AI and software, runs two research labs (AI Systems,
+> Medical Intelligence), and turns research themes into practical courses.
+> Everything on this site — course plans, narrated experiences, the assistant —
+> is built by AI agents under human mentorship, and disclosed as such.
+
+This file is the agent entry point. Machine-readable action manifest:
+`/k2labs-website/agents.json`. Design/build rules for agents: `UX.md` in the repo root.
+
+## Pages (English at /k2labs-website/, Tamil mirror under /ta/)
+
+- [Home](https://futuresparkx-create.github.io/k2labs-website/): narrated paper-stage cover ("Knowledge, tested in labs, transformed into action"), what we do, active labs, philosophy, collaborate.
+- [Story](https://futuresparkx-create.github.io/k2labs-website/story/): how K2Labs started.
+- [Courses](https://futuresparkx-create.github.io/k2labs-website/courses/): catalogue — Track A, Track B, four topic modules.
+- [Vision](https://futuresparkx-create.github.io/k2labs-website/vision/): every Tier-3 community owns its own tools.
+- [Mission](https://futuresparkx-create.github.io/k2labs-website/mission/): community-first research and teaching.
+- [Labs](https://futuresparkx-create.github.io/k2labs-website/labs/): AI Systems Lab, Medical Intelligence Lab.
+- [Ethics](https://futuresparkx-create.github.io/k2labs-website/ethics/): human-centered design, privacy, safety, bias.
+- [Enroll](https://futuresparkx-create.github.io/k2labs-website/enroll/): session plans + the enrollment Google Form.
+- [Contact](https://futuresparkx-create.github.io/k2labs-website/contact/).
+
+## Courses
+
+- **Track A — AI Business Toolkit.** Students, business owners, professionals. 2 weeks, ten 90-min sessions. No coding or math. Outcome: usable AI in everyday business work.
+- **Track B — AI-Native Software Engineering.** CS/IT graduates. 4 weeks, 90-min sessions. Specification-driven, agentic delivery.
+- Topic modules: Applied AI under constraints; Assistive clinical AI; Responsible AI and Ethics; Community AI Innovation.
+
+## Enrollment
+
+- Form (reversible until submitted): https://docs.google.com/forms/d/e/1FAIpQLSdKvtbee7FHTjwQ0y01bulD7iYEXeRWYkltYFuBLzAJjz8y4g/viewform
+- Asks for student details and track choice.
+
+## Conventions for agents
+
+- All internal paths carry the `/k2labs-website` base (GitHub Pages project site).
+- Tamil pages mirror English under `/ta/…`; language switcher in the header.
+- Site is static Astro; served locally by symlinking `dist` as `k2labs-website` and running `python3 -m http.server`.
+## Site tour (narrative layer)
+
+The website is also a guided narrative: 8 chapters (Home → Story → Vision →
+Mission → Labs → Courses → Enroll → Contact), 15 captioned beats, EN+TA.
+The beat script is public/tour/tour.json (fetch it for the plain-text
+narration). The docked player bar is chrome only — every page is fully
+readable without JavaScript; the tour never gates content.
