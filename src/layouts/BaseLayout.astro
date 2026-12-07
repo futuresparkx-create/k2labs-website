@@ -90,19 +90,9 @@ const xDefault = site ? toAbsolute(pagePath === "" ? "/" : `${pagePath}/`) : und
   </head>
 
   <body class="min-h-screen">
-    <!-- Header -->
+    <!-- Header — fixed, nav-only -->
     <header class="site-header">
-      <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center gap-4">
-        <a href={href("/")} class="flex items-center gap-3 shrink-0">
-          <img src={`${baseTrim}/brand-mark-small.svg`} alt="K2Labs logo" class="brand-mark h-14 w-20 md:h-20 md:w-28 object-contain" />
-          <span class="flex flex-col leading-tight">
-            <span class="brand-wordmark text-xl md:text-2xl">
-              <span class="text-brand-off">K</span><span class="text-brand-orange">2</span><span class="text-brand-grey">Labs</span>
-            </span>
-            <span class="brand-tagline mt-0.5 text-brand-grey">Innovations</span>
-          </span>
-        </a>
-
+      <div class="max-w-6xl mx-auto px-6 py-3 flex justify-between items-center gap-4">
         <nav class="site-nav nav-scroll flex items-center gap-4 md:gap-5 text-base md:text-lg">
           {NAV.map((item) => (
             <a href={href(item.path)} class="nav-link whitespace-nowrap">
@@ -145,5 +135,14 @@ const xDefault = site ? toAbsolute(pagePath === "" ? "/" : `${pagePath}/`) : und
 
     <Chat locale={locale} />
     <Tour locale={locale} />
+    <script is:inline>
+      const header = document.querySelector(".site-header");
+      const setHeaderH = () => {
+        if (header) document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+      };
+      setHeaderH();
+      addEventListener("resize", setHeaderH);
+      addEventListener("scroll", () => header?.classList.toggle("scrolled", scrollY > 8), { passive: true });
+    </script>
   </body>
 </html>

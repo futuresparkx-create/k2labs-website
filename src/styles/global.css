@@ -52,10 +52,14 @@ html {
   }
 }
 
-/* Header brand band */
+/* Header brand band — fixed across every page; --header-h is measured
+   and set by the inline script in BaseLayout (fallback below). */
+:root { --header-h: 64px; }
+body { padding-top: var(--header-h); }
 .site-header {
-  position: relative;
-  z-index: 40;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
   background: linear-gradient(90deg, rgba(29, 46, 110, 0.92) 0%, rgba(7, 16, 31, 0.96) 45%, rgba(29, 46, 110, 0.92) 100%);
   backdrop-filter: blur(8px);
   border-bottom: 4px solid #F26522;
