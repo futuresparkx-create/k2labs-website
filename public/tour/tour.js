@@ -192,9 +192,11 @@
     else if (e.key === "ArrowRight") { e.preventDefault(); nextBtn?.click(); }
   });
 
-  fetch(`${BASE}/tour/tour.json?v=1`)
-    .then((r) => r.json())
-    .then((cfg) => {
+  const tourURL = `${BASE}/tour/tour.json?v=2`;
+  const scriptP = window.K2Cache
+    ? window.K2Cache.fetchJson(tourURL)
+    : fetch(tourURL).then((r) => r.json());
+  scriptP.then((cfg) => {
       chapters = cfg.chapters || [];
       flat = chapters.flatMap((c) => c.beats);
       if (!chapters.length) { bar.remove(); return; }

@@ -67,31 +67,17 @@ const L = isTa
 
 const ENROLL_RE = /(enrol|enroll|join|apply|application|form|signup|sign up|பதிவு|சேர)/i;
 
-// ---------- knowledge bases (unchanged content, EN + TA) ----------
-const KB_EN = [
-  { tags: ["about", "what", "k2labs", "mission", "research", "community"], text: "K2Labs is a research-first community lab. It upskills Tier-3 communities in AI and software and builds practical digital tools by and for those communities." },
-  { tags: ["where", "tier", "town", "location", "community", "kadayam", "tenkasi"], text: "K2Labs works in small towns and Tier-3 regions where technology access is limited — the training centre runs in Kadayam, Tenkasi — building locally grounded tools." },
-  { tags: ["track", "course", "business", "software", "enroll", "training"], text: "K2Labs offers Track A, the AI Business Toolkit, and Track B, AI-Native Software Engineering." },
-  { tags: ["enroll", "form", "student", "join", "application"], text: "Students enroll through the K2Labs Google Form on the enroll page, which asks for student details and track interest." },
-  { tags: ["lab", "labs", "run", "active", "two"], text: "K2Labs runs two active labs: the AI Systems Lab and the Medical Intelligence Lab." },
-  { tags: ["ai systems", "systems lab", "lab", "ai"], text: "The AI Systems Lab builds robust, efficient AI systems under real-world constraints such as limited compute, intermittent connectivity, and minimal data labeling. It prioritizes safety, interpretability, and utility, and tests prototypes with partner communities." },
-  { tags: ["medical", "health", "clinic", "medical intelligence"], text: "The Medical Intelligence Lab develops assistive tools for clinical workflows, patient triage, and decision support, with human-centered design, privacy, and safety, aimed at resource-constrained clinics." },
-  { tags: ["vision", "future", "own", "technology"], text: "K2Labs' vision is a future where every community in Tier-3 India has the skills to build its own digital tools and owns the technology it relies on, through a grassroots innovation ecosystem." },
-  { tags: ["philosophy", "ethics", "responsible", "action"], text: "K2Labs believes knowledge has value only when it improves human life: innovation begins with communities, grows through responsible research, and becomes ethical, affordable, accessible action." },
-  { tags: ["ethics", "privacy", "safety", "accessibility", "bias", "transparent"], text: "K2Labs works with human-centered design, accessibility and inclusion, privacy and consent, transparency, safety first, and bias awareness." },
-  { tags: ["experience", "narrative", "website", "animation", "audio"], text: "The K2Labs site uses a narrated, animated paper-stage experience for home, vision, and labs, with audio captions and interactive nodes." },
-  { tags: ["contact", "reach", "email"], text: "You can use the contact page on the K2Labs website, or the enrollment form for student inquiries." },
-  { tags: ["duration", "weeks", "sessions", "how long", "time"], text: "Track A runs two weeks — ten 90-minute sessions. Track B runs four weeks of 90-minute sessions for CS/IT graduates." },
-];
-
-const KB_TA = [
-  { tags: ["பணி", "ஆய்வகம்", "k2labs", "சமூகம்", "அடுக்கு-3", "என்ன"], text: "K2Labs ஒரு ஆராய்ச்சி-முதல் சமூக ஆய்வகம். இது அடுக்கு-3 சமூகங்களுக்கு AI மற்றும் மென்பொருள் திறன்களை வழங்கி, அவர்களுக்காக நடைமுறை டிஜிட்டல் கருவிகளை உருவாக்குகிறது." },
-  { tags: ["பாடம்", "பாடங்கள்", "டிராக்", "பதிவு", "மாணவர்", "பயிற்சி", "கோர்ஸ்"], text: "K2Labs இல் Track A — AI Business Toolkit மற்றும் Track B — AI-Native Software Engineering என இரண்டு பாடங்கள் உள்ளன. மாணவர்கள் பதிவு பக்கத்தில் உள்ள Google Form மூலம் சேரலாம்." },
-  { tags: ["ஆய்வகங்கள்", "லேப்", "இரண்டு", "செயல்படும்"], text: "K2Labs இரண்டு செயல்படும் ஆய்வகங்களை நடத்துகிறது: AI Systems Lab மற்றும் Medical Intelligence Lab." },
-  { tags: ["ஏஐ", "மெடிக்கல்", "ஆய்வகம்", "மருத்துவ"], text: "AI Systems Lab குறைந்த கணினி வளம், இடைவிடாத இணைப்பு போன்ற நிஜ உலகக் கட்டுப்பாடுகளில் செயல்படும் AI அமைப்புகளை உருவாக்குகிறது. Medical Intelligence Lab மருத்துவ பணிப்பாய்வு, நோயாளி வரிசைப்படுத்தல் மற்றும் முடிவெடுக்கும் ஆதரவுக்கான கருவிகளை உருவாக்குகிறது." },
-  { tags: ["பார்வை", "எதிர்காலம்", "தொழில்நுட்பம்"], text: "K2Labs இன் பார்வை: அடுக்கு-3 இந்தியாவில் ஒவ்வொரு சமூகமும் தங்கள் சொந்த டிஜிட்டல் கருவிகளை உருவாக்கும் திறனைப் பெற்று, அவர்கள் சார்ந்திருக்கும் தொழில்நுட்பத்தை சொந்தமாக வைத்திருக்கும் எதிர்காலம்." },
-  { tags: ["நெறிமுறை", "தனியுரிமை", "பாதுகாப்பு", "அணுகல்"], text: "K2Labs மனித-மைய வடிவமைப்பு, அணுகல் மற்றும் உள்ளடக்கம், தனியுரிமை மற்றும் ஒப்புதல், வெளிப்படைத்தன்மை, பாதுகாப்பு, மற்றும் பாரபட்ச விழிப்புணர்வு ஆகியவற்றை கடைபிடிக்கிறது." },
-];
+// ---------- knowledge base (lazy, IndexedDB-cached via K2Cache) ----------
+let KB = null;
+const KB_URL = `${BASE}/data/kb.json?v=2`;
+async function loadKB() {
+  if (KB) return KB;
+  const all = window.K2Cache
+    ? await window.K2Cache.fetchJson(KB_URL)
+    : await (await fetch(KB_URL)).json();
+  KB = { en: all.en, ta: all.ta };
+  return KB;
+}
 
 // ---------- message rendering ----------
 function setStatus(text) {
@@ -281,16 +267,17 @@ async function getModel() {
 let busy = false;
 
 async function answer(query) {
+  await loadKB();
   // 1) Answer-first, no model: site knowledge base serves core facts.
   setStatus(L.stKB);
-  const direct = directAnswer(query, locale === "ta" ? KB_TA : KB_EN);
+  const direct = directAnswer(query, locale === "ta" ? KB.ta : KB.en);
   if (direct) {
     setStatus(L.stKBdone);
     return direct;
   }
 
   if (locale === "ta") {
-    const context = retrieve(query, KB_TA);
+    const context = retrieve(query, KB.ta);
     if (context) {
       setStatus(L.stKBdone);
       return context;
@@ -304,7 +291,7 @@ async function answer(query) {
     setStatus(L.stLoad);
     const model = await getModel();
     setStatus(L.stAnswer);
-    const context = retrieve(query, KB_EN);
+    const context = retrieve(query, KB.en);
     const prompt = `You are the K2Labs website assistant. Answer from the context only, concisely. Context: ${context} Question: ${query} Answer:`;
     const out = await model(prompt, { max_new_tokens: 120 });
     const text = out?.[0]?.generated_text?.trim();
@@ -316,7 +303,7 @@ async function answer(query) {
     console.error(err);
     setStatus(L.stErr);
   }
-  const fallback = directAnswer(query, KB_EN);
+  const fallback = directAnswer(query, KB.en);
   setStatus(L.stKBdone);
   return (
     fallback ||

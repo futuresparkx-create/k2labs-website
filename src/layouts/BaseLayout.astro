@@ -81,15 +81,17 @@ const xDefault = site ? toAbsolute(pagePath === "" ? "/" : `${pagePath}/`) : und
     <meta name="description" content={description} />
     <meta name="theme-color" content="#07101f" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="preload" as="font" type="font/woff2" href={`${baseTrim}/fonts/nunito-latin.woff2`} crossorigin />
+    {isTa && (
+      <link rel="preload" as="font" type="font/woff2" href={`${baseTrim}/fonts/nototamil-tamil.woff2`} crossorigin />
+    )}
 
     {canonical && <link rel="canonical" href={canonical} />}
     {altLinks.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
 
     <link rel="icon" type="image/svg+xml" href={`${baseTrim}/favicon.svg`} />
+    <script is:inline src={`${baseTrim}/cache/k2cache.js`} defer></script>
   </head>
 
   <body class="min-h-screen">

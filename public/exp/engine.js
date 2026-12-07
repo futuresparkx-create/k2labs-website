@@ -83,6 +83,7 @@
       idx = Math.max(0, Math.min(i, beats.length - 1));
       offset = Math.max(0, Math.min(off, beats[idx].dur));
       const a = audios[idx];
+      if (a.preload === "none") { a.preload = "auto"; a.load(); }
       a.currentTime = Math.min(offset, Number.isFinite(a.duration) ? a.duration : beats[idx].dur);
       playing = true;
       playBtn?.setAttribute("aria-pressed", "true");
@@ -195,7 +196,7 @@
 
         audios = beats.map((b) => {
           const a = new Audio(`${BASE}/exp/${slug}/${b.audio}`);
-          a.preload = "auto";
+          a.preload = "none"; // beat audio loads on demand, not up front
           return a;
         });
         audios.forEach((a, i) => bindAudio(i));

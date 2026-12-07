@@ -4,7 +4,7 @@
   right: 18px;
   bottom: 96px;
   z-index: 75;
-  font-family: "Nunito", system-ui, sans-serif;
+  font-family: "Nunito", "Noto Sans Tamil", system-ui, sans-serif;
 }
 .chat-toggle {
   display: inline-flex;
@@ -15,7 +15,7 @@
   color: #F5F3EE;
   border-radius: 999px;
   padding: 10px 16px;
-  font: 800 14px/1 "Nunito", system-ui, sans-serif;
+  font: 800 14px/1 "Nunito", "Noto Sans Tamil", system-ui, sans-serif;
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(7, 16, 31, .55);
 }
@@ -67,7 +67,7 @@
   color: #F5F3EE;
   border-radius: 9px;
   padding: 10px 12px;
-  font: 600 14px/1.2 "Nunito", system-ui, sans-serif;
+  font: 600 14px/1.2 "Nunito", "Noto Sans Tamil", system-ui, sans-serif;
 }
 .chat-form input:focus { outline: 2px solid #F26522; }
 .chat-form button {
@@ -76,7 +76,7 @@
   color: #07101f;
   border-radius: 9px;
   padding: 10px 14px;
-  font: 800 14px/1 "Nunito", system-ui, sans-serif;
+  font: 800 14px/1 "Nunito", "Noto Sans Tamil", system-ui, sans-serif;
   cursor: pointer;
 }
 .chat-form button:disabled { opacity: .55; cursor: wait; }
@@ -94,7 +94,7 @@
   color: #F26522;
   border-radius: 6px;
   padding: 1px 6px;
-  font: 800 10px/1.4 "Nunito", system-ui, sans-serif;
+  font: 800 10px/1.4 "Nunito", "Noto Sans Tamil", system-ui, sans-serif;
   letter-spacing: 0.08em;
 }
 .chat-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
@@ -104,7 +104,7 @@
   color: #9ca3af;
   border-radius: 8px;
   padding: 4px 10px;
-  font: 700 12px/1.4 "Nunito", system-ui, sans-serif;
+  font: 700 12px/1.4 "Nunito", "Noto Sans Tamil", system-ui, sans-serif;
   cursor: pointer;
 }
 .chat-action:hover, .chat-action:focus-visible { color: #F26522; border-color: #F26522; outline: none; }
@@ -119,15 +119,15 @@
   border-radius: 12px;
   padding: 12px 14px;
 }
-.chat-confirm-title { font: 800 14px/1.3 "Nunito", system-ui, sans-serif; color: #F5F3EE; margin: 0; }
-.chat-confirm-detail { font: 600 12.5px/1.5 "Nunito", system-ui, sans-serif; color: #9ca3af; margin: 6px 0 10px; }
+.chat-confirm-title { font: 800 14px/1.3 "Nunito", "Noto Sans Tamil", system-ui, sans-serif; color: #F5F3EE; margin: 0; }
+.chat-confirm-detail { font: 600 12.5px/1.5 "Nunito", "Noto Sans Tamil", system-ui, sans-serif; color: #9ca3af; margin: 6px 0 10px; }
 .chat-confirm-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .chat-confirm-primary {
   background: #F26522;
   color: #07101f;
   border-radius: 9px;
   padding: 8px 14px;
-  font: 800 13px/1.2 "Nunito", system-ui, sans-serif;
+  font: 800 13px/1.2 "Nunito", "Noto Sans Tamil", system-ui, sans-serif;
   text-decoration: none;
 }
 .chat-confirm-primary:hover { background: #F5F3EE; }
@@ -136,7 +136,7 @@
   color: #F5F3EE;
   border-radius: 9px;
   padding: 8px 14px;
-  font: 700 13px/1.2 "Nunito", system-ui, sans-serif;
+  font: 700 13px/1.2 "Nunito", "Noto Sans Tamil", system-ui, sans-serif;
   text-decoration: none;
 }
 .chat-confirm-secondary:hover { border-color: #F26522; color: #F26522; }
