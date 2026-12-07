@@ -1,75 +1,194 @@
 {
   "version": 1,
-  "title": { "en": "The K2Labs tour", "ta": "K2Labs பயணம்" },
+  "title": {
+    "en": "The K2Labs tour",
+    "ta": "K2Labs பயணம்"
+  },
   "chapters": [
     {
-      "key": "home", "path": "/",
-      "name": { "en": "Home", "ta": "முகப்பு" },
+      "key": "home",
+      "path": "/",
+      "name": {
+        "en": "Home",
+        "ta": "முகப்பு"
+      },
       "beats": [
-        { "target": "h1", "dur": 7, "en": "This is K2Labs — knowledge, tested in labs, transformed into action.", "ta": "இது K2Labs — அறிவு, ஆய்வகங்களில் சோதிக்கப்பட்டு, செயலாக மாறுகிறது." },
-        { "target": "#what-we-do, main section:nth-of-type(1)", "dur": 7, "en": "A research-first community lab: we turn real problems from Tier-3 towns into research questions, then build the answers with the community.", "ta": "ஆராய்ச்சி-முதல் சமூக ஆய்வகம்: Tier-3 நகரங்களின் உண்மையான சிக்கல்களை ஆராய்ச்சி கேள்விகளாக மாற்றி, சமூகத்துடன் பதில்களை கட்டுகிறோம்." }
+        {
+          "target": "h1",
+          "dur": 7,
+          "en": "This is K2Labs — knowledge, tested in labs, transformed into action.",
+          "ta": "இது K2Labs — அறிவு, ஆய்வகங்களில் சோதிக்கப்பட்டு, செயலாக மாறுகிறது."
+        },
+        {
+          "target": "#what-we-do, main section:nth-of-type(1)",
+          "dur": 7,
+          "en": "A research-first community lab: we turn real problems from Tier-3 towns into research questions, then build the answers with the community.",
+          "ta": "ஆராய்ச்சி-முதல் சமூக ஆய்வகம்: அடுக்கு-3 நகரங்களின் உண்மையான சிக்கல்களை ஆராய்ச்சிக் கேள்விகளாக மாற்றி, சமூகத்துடன் சேர்ந்து பதில்களை உருவாக்குகிறோம்."
+        }
       ]
     },
     {
-      "key": "story", "path": "/story/",
-      "name": { "en": "Our story", "ta": "எங்கள் கதை" },
+      "key": "story",
+      "path": "/story/",
+      "name": {
+        "en": "Our story",
+        "ta": "எங்கள் கதை"
+      },
       "beats": [
-        { "target": "h1", "dur": 7, "en": "Every project here starts the same way — a question from a real community.", "ta": "இங்கಿನ every திட்டமும் ஒரே வழியில் தொடங்குகிறது — உண்மையான சமூகத்தின் ஒரு கேள்வி." },
-        { "target": "h2", "dur": 7, "en": "From that question: students, volunteers and domain experts build a prototype, test it, and ship what earns its place.", "ta": "அந்தக் கேள்வியிலிருந்து: மாணவர்கள், தன்னார்வலர்கள் மற்றும் டொமைன் நிபுணர்கள் முன்மாதிரியை கட்டி, சோதித்து, இடம் சம்பாதித்ததை அனுப்புகிறார்கள்." }
+        {
+          "target": "h1",
+          "dur": 7,
+          "en": "Every project here starts the same way — a question from a real community.",
+          "ta": "இங்கிருக்கும் ஒவ்வொரு திட்டமும் ஒரே வழியில் தொடங்குகிறது — நிஜ சமூகத்திலிருந்து ஒரே ஒரு கேள்வி."
+        },
+        {
+          "target": "h2",
+          "dur": 7,
+          "en": "From that question: students, volunteers and domain experts build a prototype, test it, and ship what earns its place.",
+          "ta": "அந்தக் கேள்வியிலிருந்து: மாணவர்கள், தன்னார்வலர்கள், டொமைன் நிபுணர்கள் முன்மாதிரியைக் கட்டி, சோதித்து, இடத்தைச் சம்பாதித்ததை வழங்குகிறார்கள்."
+        }
       ]
     },
     {
-      "key": "vision", "path": "/vision/",
-      "name": { "en": "Vision", "ta": "பார்வை" },
+      "key": "vision",
+      "path": "/vision/",
+      "name": {
+        "en": "Vision",
+        "ta": "பார்வை"
+      },
       "beats": [
-        { "target": "h1", "dur": 7, "en": "The vision: every Tier-3 community owns its own tools.", "ta": "பார்வை: ஒவ்வொரு Tier-3 சமூகமும் அதன் சொந்த கருவிகளை விரும்பி வைத்திருக்க வேண்டும்." },
-        { "target": "h2", "dur": 7, "en": "Not borrowed from a faraway dashboard — built here, by people here, for problems here.", "ta": "தொலைதூர டாஷ்போர்டிலிருந்து கடன் பெற்றவை அல்ல — இங்கேயே, இங்குள்ளவர்களால், இங்குள்ள சிக்கல்களுக்கு கட்டப்பட்டவை." }
+        {
+          "target": "h1",
+          "dur": 7,
+          "en": "The vision: every Tier-3 community owns its own tools.",
+          "ta": "பார்வை: ஒவ்வொரு அடுக்கு-3 சமூகமும் தன் சொந்த கருவிகளைச் சொந்தமாக வைத்திருக்கிறது."
+        },
+        {
+          "target": "h2",
+          "dur": 7,
+          "en": "Not borrowed from a faraway dashboard — built here, by people here, for problems here.",
+          "ta": "தொலைதூர டாஷ்போர்டிலிருந்து கடன் பெற்றவை அல்ல — இங்கேயே, இங்குள்ளவர்களால், இங்குள்ள சிக்கல்களுக்காகக் கட்டப்பட்டவை."
+        }
       ]
     },
     {
-      "key": "mission", "path": "/mission/",
-      "name": { "en": "Mission", "ta": "பணி" },
+      "key": "mission",
+      "path": "/mission/",
+      "name": {
+        "en": "Mission",
+        "ta": "பணி"
+      },
       "beats": [
-        { "target": "h1", "dur": 7, "en": "The mission: make that vision executable, one project at a time.", "ta": "பணி: அந்தப் பார்வையை செயல்படுத்தக்கூடியதாக மாற்றுதல், ஒரு திட்டம் ஒரு திட்டமாக." },
-        { "target": "h2", "dur": 7, "en": "Each mission names a real problem, a real community, and a measurable outcome.", "ta": "ஒவ்வொரு பணியும் ஒரு உண்மையான சிக்கலை, ஒரு உண்மையான சமூகத்தை, ஒரு அளவிடக்கூடிய முடிவை பெயரிடுகிறது." }
+        {
+          "target": "h1",
+          "dur": 7,
+          "en": "The mission: make that vision executable, one project at a time.",
+          "ta": "பணி: அந்தப் பார்வையைச் செயல்படுத்தக்கூடியதாக மாற்றுதல் — ஒரே ஒரு திட்டம், ஒரு திட்டமாக."
+        },
+        {
+          "target": "h2",
+          "dur": 7,
+          "en": "Each mission names a real problem, a real community, and a measurable outcome.",
+          "ta": "ஒவ்வொரு பணியும் ஒரு நிஜ சிக்கலை, ஒரு நிஜ சமூகத்தை, ஒரு அளவிடக்கூடிய முடிவைப் பெயரிடுகிறது."
+        }
       ]
     },
     {
-      "key": "labs", "path": "/labs/",
-      "name": { "en": "Labs", "ta": "ஆய்வகங்கள்" },
+      "key": "labs",
+      "path": "/labs/",
+      "name": {
+        "en": "Labs",
+        "ta": "ஆய்வகங்கள்"
+      },
       "beats": [
-        { "target": "h1", "dur": 7, "en": "Two labs are live: AI Systems Lab and Medical Intelligence Lab.", "ta": "இரண்டு ஆய்வகங்கள் இயங்குகின்றன: AI Systems Lab மற்றும் Medical Intelligence Lab." },
-        { "target": "h2", "dur": 7, "en": "Both are prototypes — evolving with their partner communities, not finished products.", "ta": "இரண்டும் முன்மாதிரிகள் — கூட்டாளி சமூகங்களுடன் வளர்கின்றன, முடிந்த பொருட்கள் அல்ல." }
+        {
+          "target": "h1",
+          "dur": 7,
+          "en": "Two labs are live: AI Systems Lab and Medical Intelligence Lab.",
+          "ta": "இரண்டு ஆய்வகங்கள் இயங்குகின்றன: AI Systems Lab மற்றும் Medical Intelligence Lab."
+        },
+        {
+          "target": "h2",
+          "dur": 7,
+          "en": "Both are prototypes — evolving with their partner communities, not finished products.",
+          "ta": "இரண்டும் முன்மாதிரிகள் — கூட்டாளி சமூகங்களுடன் வளர்கின்றன, நிறைவடைந்த பொருட்கள் அல்ல."
+        }
       ]
     },
     {
-      "key": "courses", "path": "/courses/",
-      "name": { "en": "Courses", "ta": "பாடங்கள்" },
+      "key": "courses",
+      "path": "/courses/",
+      "name": {
+        "en": "Courses",
+        "ta": "பாடங்கள்"
+      },
       "beats": [
-        { "target": "h1", "dur": 7, "en": "Two tracks: the AI Business Toolkit for business owners, and AI-Native Software Engineering for engineers.", "ta": "இரண்டு பாதைகள்: வணிக உரிமையாளர்களுக்கு AI Business Toolkit, பொறியாளர்களுக்கு AI-Native Software Engineering." },
-        { "target": "h2", "dur": 7, "en": "Plus four topic modules — pick one, or run the whole track.", "ta": "மேலும் நான்கு தலைப்பு தொகுதிகள் — ஒன்றை எடுங்கள், அல்லது முழுப் பாதையையும் ஓடுங்கள்." }
+        {
+          "target": "h1",
+          "dur": 7,
+          "en": "Two tracks: the AI Business Toolkit for business owners, and AI-Native Software Engineering for engineers.",
+          "ta": "இரண்டு பாதைகள்: வணிக உரிமையாளர்களுக்கு AI Business Toolkit, பொறியாளர்களுக்கு AI-Native Software Engineering."
+        },
+        {
+          "target": "h2",
+          "dur": 7,
+          "en": "Plus four topic modules — pick one, or run the whole track.",
+          "ta": "மேலும் நான்கு தலைப்புத் தொகுதிகள் — ஒன்றைத் தேர்ந்தெடுங்கள், அல்லது முழுப் பாதையையும் நடையுங்கள்."
+        }
       ]
     },
     {
-      "key": "ethics", "path": "/ethics/",
-      "name": { "en": "Ethics", "ta": "நெறிமுறைகள்" },
+      "key": "ethics",
+      "path": "/ethics/",
+      "name": {
+        "en": "Ethics",
+        "ta": "நெறிமுறைகள்"
+      },
       "beats": [
-        { "target": "h1", "dur": 7, "en": "Ethics is the pause before the finish line: knowledge multiplied through responsible action, built for communities and deployed responsibly.", "ta": "நெறிமுறைகள் முடிவுகோட்டிற்கு முந்திய ஒய்வு: பொறுப்பான செயலின் மூலம் அறிவு பெருகுவது, சமூகங்களுக்காக உருவாக்கப்பட்டு பொறுப்புடன் நிறுத்தப்படும்." }
+        {
+          "target": "h1",
+          "dur": 7,
+          "en": "Ethics is the pause before the finish line: knowledge multiplied through responsible action, built for communities and deployed responsibly.",
+          "ta": "நெறிமுறை என்பது முடிவுக் கோட்டிற்கு முன் நிற்கும் ஒரு நிறுத்தம்: பொறுப்பான செயலின் மூலம் அறிவு பெருகுகிறது — சமூகங்களுக்காக உருவாக்கப்பட்டு, பொறுப்புடன் பயன்படுத்தப்படுகிறது."
+        }
       ]
     },
     {
-      "key": "enroll", "path": "/enroll/",
-      "name": { "en": "Enroll", "ta": "சேரவும்" },
+      "key": "enroll",
+      "path": "/enroll/",
+      "name": {
+        "en": "Enroll",
+        "ta": "சேரவும்"
+      },
       "beats": [
-        { "target": "h1", "dur": 7, "en": "Enrolling is one form. Ten sessions or four weeks — the form tells you which.", "ta": "சேர்ப்பது ஒரே படிவம். பத்து அமர்வுகள் அல்லது நான்கு வாரங்கள் — படிவம் சொல்லும்." },
-        { "target": "h2", "dur": 7, "en": "You confirm the details during enrollment — no surprise fees, no gatekeeping.", "ta": "விவரங்களை நீங்களே சேர்ப்பின்போது உறுதி செய்கிறீர்கள் — அச surprise கட்டணம் இல்லை, வாயில்காரர் இல்லை." }
+        {
+          "target": "h1",
+          "dur": 7,
+          "en": "Enrolling is one form. Ten sessions or four weeks — the form tells you which.",
+          "ta": "சேர்ப்பது ஒரே படிவம். பத்து அமர்வுகள் அல்லது நான்கு வாரங்கள் — எது என்பதைப் படிவமே சொல்லும்."
+        },
+        {
+          "target": "h2",
+          "dur": 7,
+          "en": "You confirm the details during enrollment — no surprise fees, no gatekeeping.",
+          "ta": "பதிவின் போது விவரங்களை நீங்களே உறுதி செய்கிறீர்கள் — திடீர் கட்டணங்கள் இல்லை, வாசல்காவலர்கள் இல்லை."
+        }
       ]
     },
     {
-      "key": "contact", "path": "/contact/",
-      "name": { "en": "Contact", "ta": "தொடர்பு" },
+      "key": "contact",
+      "path": "/contact/",
+      "name": {
+        "en": "Contact",
+        "ta": "தொடர்பு"
+      },
       "beats": [
-        { "target": "h1", "dur": 7, "en": "That's the tour. Ask us anything — here on the page, or through the Ask K2Labs assistant.", "ta": "இதுதான் பயணம். எதுவாக இருந்தாலும் கேளுங்கள் — இந்தப் பக்கத்தில், அல்லது Ask K2Labs உதவியாளர் வழியாக." }
+        {
+          "target": "h1",
+          "dur": 7,
+          "en": "That's the tour. Ask us anything — here on the page, or through the Ask K2Labs assistant.",
+          "ta": "இதுதான் பயணம். எதுப் பற்றியும் கேளுங்கள் — இந்தப் பக்கத்திலோ, Ask K2Labs உதவியாளர் வழியாகவோ."
+        }
       ]
     }
   ]

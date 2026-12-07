@@ -192,7 +192,7 @@
     else if (e.key === "ArrowRight") { e.preventDefault(); nextBtn?.click(); }
   });
 
-  const tourURL = `${BASE}/tour/tour.json?v=2`;
+  const tourURL = `${BASE}/tour/tour.json?v=3`;
   const scriptP = window.K2Cache
     ? window.K2Cache.fetchJson(tourURL)
     : fetch(tourURL).then((r) => r.json());
