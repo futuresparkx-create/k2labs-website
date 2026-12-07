@@ -110,7 +110,7 @@ const xDefault = site ? toAbsolute(pagePath === "" ? "/" : `${pagePath}/`) : und
           ))}
           <a
             href={href("/enroll")}
-            class={`whitespace-nowrap rounded-md px-3.5 py-2 font-extrabold hover:bg-brand-off${currentPageStripped === "/enroll" ? " bg-brand-off text-brand-dark ring-2 ring-brand-orange" : " bg-brand-orange text-brand-dark"}`}
+            class={`nav-enroll whitespace-nowrap rounded-md px-3.5 py-2 font-extrabold hover:bg-brand-off${currentPageStripped === "/enroll" ? " bg-brand-off text-brand-dark ring-2 ring-brand-orange" : " bg-brand-orange text-brand-dark"}`}
             aria-current={currentPageStripped === "/enroll" ? "page" : undefined}
           >
             {ENROLL_LABEL}
@@ -125,7 +125,7 @@ const xDefault = site ? toAbsolute(pagePath === "" ? "/" : `${pagePath}/`) : und
           <a
             href={otherLocaleHref}
             lang={isTa ? "en" : "ta"}
-            class="whitespace-nowrap rounded-full border border-brand-sky/60 px-3 py-2 text-sm text-brand-grey hover:text-brand-orange hover:border-brand-orange"
+            class="nav-locale whitespace-nowrap rounded-full border border-brand-sky/60 px-3 py-2 text-sm text-brand-grey hover:text-brand-orange hover:border-brand-orange"
             title={isTa ? "ஆங்கிலத்திற்கு மாறு" : "Switch to Tamil"}
           >
             {TOGGLE_LABEL}
