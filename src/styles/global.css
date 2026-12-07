@@ -156,3 +156,41 @@ html[lang="ta"] .prose {
   }
   header .nav-scroll::-webkit-scrollbar { display: none; }
 }
+
+/* --- AI disclosure (2027 rules: disclose AI, make it a brand feature) --- */
+.ai-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  list-style: none;
+  padding: 0;
+}
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #1D2E6E;
+  background: rgba(29, 46, 110, 0.25);
+  color: #F5F3EE;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: 800 13px/1.2 "Nunito", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+.ai-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F26522;
+  box-shadow: 0 0 8px rgba(242, 101, 34, 0.7);
+}
+.ai-notice {
+  margin-top: 16px;
+  max-width: 62ch;
+  color: #9ca3af;
+  font-size: 12.5px;
+  line-height: 1.6;
+  border-top: 1px dashed rgba(156, 163, 175, 0.35);
+  padding-top: 12px;
+}

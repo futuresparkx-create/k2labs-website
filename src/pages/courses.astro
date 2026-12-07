@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Disclosure from "../components/Disclosure.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const title = "Courses — K2Labs";
@@ -10,6 +11,8 @@ const description = "K2Labs course catalogue: Track A, Track B, and topic module
   <main class="max-w-5xl mx-auto px-6 py-12">
     <p class="brand-tagline text-brand-orange">COURSE CATALOGUE</p>
     <h1 class="mt-3 text-4xl md:text-5xl font-semibold">Courses built from K2Labs' work</h1>
+
+    <Disclosure locale="en" />
     <p class="mt-4 max-w-3xl text-lg text-brand-off/80">
       Two full training tracks and four short topic modules. Each module turns a
       K2Labs research theme into a practical learning sequence.

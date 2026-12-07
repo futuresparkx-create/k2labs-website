@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Disclosure from "../../components/Disclosure.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const title = "பாடங்கள் — K2Labs";
@@ -10,6 +11,8 @@ const description = "K2Labs பாடத் தொகுப்பு: ட்ர�
   <main class="max-w-5xl mx-auto px-6 py-12">
     <p class="brand-tagline text-brand-orange">பாடத் தொகுப்பு</p>
     <h1 class="mt-3 text-4xl md:text-5xl font-semibold">K2Labs இன் வேலையிலிருந்து பாடங்கள்</h1>
+
+    <Disclosure locale="ta" />
     <p class="mt-4 max-w-3xl text-lg text-brand-off/80">
       இரண்டு முழு பயிற்சி டிராக்கள் மற்றும் நான்கு குறுகிய தலைப்பு தொகுதிகள்.
       ஒவ்வொரு தொகுதியும் ஒரு K2Labs ஆராய்ச்சி கருப்பொருளை நடைமுறை கற்றல்

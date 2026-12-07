@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Disclosure from "../components/Disclosure.astro";
 import { GOOGLE_FORM_URL, GOOGLE_FORM_EMBED_SRC, GOOGLE_FORM_READY } from "../config";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -11,6 +12,8 @@ const enrollDesc = "Join the K2Labs AI training centre in Kadayam, Tenkasi. Trac
   <section class="max-w-5xl mx-auto px-6 pt-16">
     <p class="brand-tagline text-brand-orange">COURSE MAP</p>
     <h1 class="mt-3 text-4xl md:text-5xl font-semibold">Enroll in a Course</h1>
+
+    <Disclosure locale="en" />
 
     <p class="mt-6 max-w-3xl text-lg text-brand-off/80">
       K2Labs runs practical AI training in Kadayam, Tenkasi — for students,

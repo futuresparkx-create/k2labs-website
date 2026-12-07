@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Chat from "../components/Chat.astro";
+import Disclosure from "../components/Disclosure.astro";
 
 interface Props {
   title?: string;
@@ -137,6 +138,7 @@ const xDefault = site ? toAbsolute(pagePath === "" ? "/" : `${pagePath}/`) : und
           <p class="mt-2 first:mt-0">{line}</p>
         ))}
         <p class="brand-tagline mt-5 text-brand-orange">K2Labs · Innovations</p>
+        <Disclosure locale={locale} variant="notice" />
       </div>
     </footer>
 

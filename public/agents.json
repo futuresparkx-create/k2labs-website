@@ -1,0 +1,45 @@
+{
+  "name": "K2Labs website",
+  "version": "2027.1",
+  "description": "Agent-action manifest for the K2Labs website (k2labs-website). Sites describe their actions so AI agents can call them instead of guessing what buttons do (WebMCP direction). All actions are reversible unless marked otherwise.",
+  "site": {
+    "canonical": "https://futuresparkx-create.github.io/k2labs-website/",
+    "llms": "https://futuresparkx-create.github.io/k2labs-website/llms.txt",
+    "languages": ["en", "ta"],
+    "basePath": "/k2labs-website"
+  },
+  "tools": [
+    {
+      "name": "ask_k2labs",
+      "description": "Ask the K2Labs assistant about the lab, courses, tracks, labs, ethics, or enrollment. Served client-side: site knowledge base first, then a local browser model (LaMini-Flan-T5-77M). No question leaves the user's device.",
+      "reversible": true,
+      "entryPoint": "floating 'Ask K2Labs' button on every page",
+      "input": { "question": "string", "lang": "en|ta" },
+      "aiStates": ["generating (specific progress text)", "answer-first result", "Refine/Retry", "error with next step", "non-AI fallback (knowledge base)"],
+      "fallback": "https://futuresparkx-create.github.io/k2labs-website/contact/"
+    },
+    {
+      "name": "get_course",
+      "description": "Read the course catalogue: Track A (AI Business Toolkit), Track B (AI-Native Software Engineering), and four topic modules, with audiences, durations, and outcomes.",
+      "reversible": true,
+      "entryPoint": "https://futuresparkx-create.github.io/k2labs-website/courses/"
+    },
+    {
+      "name": "start_enrollment",
+      "description": "Open the K2Labs enrollment Google Form. Asks for student details and track choice. Reversible: nothing is submitted until the user presses submit in the form. Agent must confirm track + details with a named-button confirmation card before directing the user.",
+      "reversible": true,
+      "confirmation": {
+        "showDetails": ["track", "name", "contact"],
+        "primaryButtonLabel": "Open enrollment form",
+        "maxHeightPt": 400
+      },
+      "entryPoint": "https://docs.google.com/forms/d/e/1FAIpQLSdKvtbee7FHTjwQ0y01bulD7iYEXeRWYkltYFuBLzAJjz8y4g/viewform",
+      "detailsPage": "https://futuresparkx-create.github.io/k2labs-website/enroll/"
+    }
+  ],
+  "agentReadability": {
+    "accessibilityTree": "Every control has a descriptive label; icons are never the only meaning; logical heading order.",
+    "narration": "Home/Vision/Labs pages embed a narrated SVG stage player; captions are in the DOM (aria-live), so agents can read the narration text.",
+    "disclosure": "AI-generated content is labeled site-wide (header badges, footer notice, chat AI chip) per EU AI Act Art. 50 direction."
+  }
+}

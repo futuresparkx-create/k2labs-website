@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Experience from "../../components/Experience.astro";
+import Disclosure from "../../components/Disclosure.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
@@ -17,6 +18,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       அறிவு, ஆய்வகங்களில் சோதிக்கப்பட்டது,<br />
       செயலாக மாற்றப்பட்டது.
     </h1>
+  </section>
+
+  <!-- AI disclosure badges (disclose AI, make it a feature) -->
+  <section class="max-w-6xl mx-auto px-6 mt-6">
+    <Disclosure locale="ta" />
   </section>
 
   <section class="mt-8">

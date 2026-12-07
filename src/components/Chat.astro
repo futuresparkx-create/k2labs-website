@@ -1,5 +1,6 @@
 ---
 import "../styles/chat.css";
+import { GOOGLE_FORM_URL } from "../config";
 
 interface Props {
   locale?: "en" | "ta";
@@ -28,14 +29,17 @@ const labels = isTa
     };
 ---
 
-<div class="chat-widget" data-locale={locale}>
+<div class="chat-widget" data-locale={locale} data-base={base} data-enroll-url={GOOGLE_FORM_URL}>
   <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">
     {labels.toggle}
   </button>
 
   <section id="chat-panel" class="chat-panel" hidden aria-label={labels.title}>
     <div class="chat-head">
-      <span>{labels.title}</span>
+      <span>
+        {labels.title}
+        <span class="ai-chip" title={isTa ? "AI உதவியாளர்" : "AI assistant"}>AI</span>
+      </span>
       <small>{labels.subtitle}</small>
     </div>
     <div class="chat-log" aria-live="polite"></div>
@@ -47,4 +51,4 @@ const labels = isTa
   </section>
 </div>
 
-<script type="module" src={`${base}/chat/chat.js`}></script>
+<script type="module" src={`${base}/chat/chat.js?v=2027.1`}></script>
