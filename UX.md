@@ -83,3 +83,17 @@ Motion: respect `prefers-reduced-motion` (see `.exp` engine styles).
   and the chat input/send ≥40–44px hit areas; `@media (max-height: 480px)` (landscape
   phones) clamps the chat log to 32vh, re-anchors the widget above the dock, and lets the
   tour controls scroll instead of wrapping the dock taller.
+- **Tour M2 — spoken narration** — 🗣 toggle speaks each beat via `speechSynthesis`
+  (`ta-IN`/`en-IN`, prefers `en-IN`/local `ta` voices). Two platform traps handled:
+  Chrome loads voices async (`getVoices()` is `[]` for the first moments after load and a
+  lang-only utterance ends in ~1s) so the first speak queues behind `voiceschanged` with a
+  1.2s safety flush; and local macOS voices (Vani) read Latin fine but choke on Tamil
+  script (utterance ends after ~1 token), so a degenerate end (<1.5s on >40 chars)
+  re-speaks once through a romanised string. A beat whose voice outlives its timer is
+  held via `onend` (capped at `dur+20s`, never stuck). Voice state persists in `k2tour:v1`.
+- **Tour M3 — journey road map** — one dot per beat above the controls: done = teal,
+  current = brand + glow, first dot of each chapter carries the chapter aria-label.
+  Clicking a dot in the current chapter jumps to that beat; clicking one in another
+  chapter navigates there and resumes (`?tour=next` handoff). The dock publishes its
+  measured height as `--dock-h` (ResizeObserver) so the chat widget anchors above a
+  wrapping dock at any width instead of overlapping it.

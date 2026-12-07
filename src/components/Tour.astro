@@ -16,6 +16,7 @@ const isTa = locale === "ta";
 
 <div class="tour" data-locale={locale} data-base={base} role="region" aria-label={isTa ? "சைட் பயணம்" : "Site tour"}>
   <div class="tour-caption tour-empty" aria-live="polite"></div>
+  <div class="tour-road" role="group" aria-label={isTa ? "பயண வரைபடம்" : "Journey map"}></div>
   <div class="tour-controls">
     <button class="tour-play" aria-pressed="false">{isTa ? "▶ பயணம்" : "▶ Play tour"}</button>
     <button class="tour-prev" aria-label={isTa ? "முந்தையது" : "Previous"}>◀</button>
@@ -24,10 +25,11 @@ const isTa = locale === "ta";
     <input class="tour-scrub" type="range" min="0" max="0" value="0" aria-label={isTa ? "பயண நேரம்" : "Tour progress"}/>
     <span class="tour-count">0 / 0</span>
     <button class="tour-audio" aria-pressed="false" aria-label={isTa ? "ஒலி" : "Sound"} title={isTa ? "ஒலி" : "Sound"}>🔇</button>
+    <button class="tour-voice" aria-pressed="false" title={isTa ? "குரல் விவரம்" : "Spoken narration"}>🗣</button>
     <button class="tour-cc" aria-pressed="true" title={isTa ? "வர்ணனைகள்" : "Captions"}>CC</button>
     <button class="tour-chat" aria-expanded="false" title={isTa ? "K2Labs உதவி" : "Ask K2Labs"}>💬 {isTa ? "கேள்" : "Ask"}</button>
     <button class="tour-exit" aria-label={isTa ? "பயணத்தை வெளியேற்று" : "Exit tour"}>✕</button>
   </div>
 </div>
 
-<script is:inline src={`${base}/tour/tour.js?v=2027.2`} defer></script>
+<script is:inline src={`${base}/tour/tour.js?v=2028.3`} defer></script>

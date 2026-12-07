@@ -286,8 +286,38 @@ html[lang="ta"] .prose {
 .tour-scrub { flex: 1; min-width: 90px; accent-color: #F26522; }
 .tour-count { font-variant-numeric: tabular-nums; color: #9ca3af; font-size: 12px; }
 .tour-cc[aria-pressed="false"] { opacity: 0.55; }
+.tour-voice[aria-pressed="false"] { opacity: 0.55; }
 .tour-exit { margin-left: auto; }
-body.has-tour { padding-bottom: 96px; }
+/* M3: journey road map — dot per beat, chapter gap as a wider margin */
+.tour-road {
+  display: flex;
+  gap: 3px;
+  padding: 8px 14px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tour-road::-webkit-scrollbar { display: none; }
+.tour-stop {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #1D2E6E;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+.tour .tour-stop { padding: 0; min-height: 0; } /* beat the .tour button sizing rules */
+.tour-stop-c { margin-left: 10px; }
+.tour-stop.done { background: #5BB8D4; }
+.tour-stop.cur {
+  background: #F26522;
+  transform: scale(1.35);
+  box-shadow: 0 0 10px rgba(242, 101, 34, 0.55);
+}
+body.has-tour { padding-bottom: 122px; }
 /* the chat popup anchors itself above the dock (see chat.css) */
 /* spotlight: the beat's target element — flowing-electric border
    (rotating conic ring, Gemini/Material-3 style) + glow pulse */
@@ -339,6 +369,8 @@ body.has-tour { padding-bottom: 96px; }
   .tour-controls { gap: 6px; }
   .tour button, .tour select { padding: 5px 9px; font-size: 12px; }
   .tour-chapter { max-width: 120px; }
+  .tour-road { padding-top: 6px; }
+  .tour .tour-stop { width: 12px; height: 12px; }
 }
 /* touch targets: ≥40px for the dock controls on coarse pointers */
 @media (pointer: coarse) {
@@ -349,4 +381,5 @@ body.has-tour { padding-bottom: 96px; }
   body.has-tour { padding-bottom: 84px; }
   .tour-caption { font-size: 13px; }
   .tour-controls { flex-wrap: nowrap; overflow-x: auto; }
+  .tour-road { padding-top: 4px; }
 }

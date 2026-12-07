@@ -2,7 +2,7 @@
 .chat-widget {
   position: fixed;
   right: 18px;
-  bottom: 96px;
+  bottom: calc(var(--dock-h, 96px) + 12px); /* sits above the tour dock, whatever its height */
   z-index: 75;
   font-family: "Nunito", "Noto Sans Tamil", system-ui, sans-serif;
 }
@@ -85,7 +85,7 @@
 }
 .chat-form button:disabled { opacity: .55; cursor: wait; }
 @media (max-width: 640px) {
-  .chat-widget { right: 12px; bottom: 150px; }
+  .chat-widget { right: 12px; }
   .chat-panel { width: calc(100vw - 24px); }
 }
 /* touch targets: input + send ≥44px on coarse pointers */
@@ -96,7 +96,6 @@
 /* short viewports: keep the whole panel on screen above the dock */
 @media (max-height: 480px) {
   .chat-log { max-height: 32vh; }
-  .chat-widget { bottom: 100px; }
 }
 
 /* --- 2027 AI-state contract styles --- */
