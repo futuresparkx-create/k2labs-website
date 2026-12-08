@@ -366,8 +366,18 @@ const setChatOpen = (open) => {
   }
 };
 
-document.addEventListener("k2-chat-toggle", () => setChatOpen(panel.hidden));
-toggle?.addEventListener("click", () => setChatOpen(panel.hidden));
+// Playbar 💬 cycle: closed → open · minimized bar → expand · open → hide.
+const chatCycle = () => {
+  if (panel.hidden) setChatOpen(true);
+  else if (panel.classList.contains("min")) setChatMin(false, true);
+  else setChatOpen(false);
+};
+document.addEventListener("k2-chat-toggle", chatCycle);
+toggle?.addEventListener("click", chatCycle);
+// chat.js is a module (deferred graph): a click in the sub-second window
+// before this listener exists would be lost — flush it.
+window.__k2Chat = true;
+if (window.__k2ChatQ) { window.__k2ChatQ = 0; chatCycle(); }
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();

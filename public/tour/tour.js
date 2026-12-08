@@ -305,7 +305,10 @@
     else if (cur.ci >= 0) speak(chapters[cur.ci].beats[cur.bi][LOCALE], playing);
   });
   chatBtn?.addEventListener("click", () => {
-    document.dispatchEvent(new CustomEvent("k2-chat-toggle"));
+    // chat.js registers the listener a beat later on slow links: queue
+    // clicks until it announces itself, then replay one.
+    if (window.__k2Chat) document.dispatchEvent(new CustomEvent("k2-chat-toggle"));
+    else window.__k2ChatQ = (window.__k2ChatQ || 0) + 1;
   });
   // the exp engine may finish loading its config after us — re-sync then
   document.addEventListener("k2exp:ready", () => syncExp(playing));

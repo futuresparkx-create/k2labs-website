@@ -287,6 +287,8 @@ html[lang="ta"] .prose {
 .tour-count { font-variant-numeric: tabular-nums; color: #9ca3af; font-size: 12px; }
 .tour-cc[aria-pressed="false"] { opacity: 0.55; }
 .tour-voice[aria-pressed="false"] { opacity: 0.55; }
+/* open chat: the 💬 button lights up so "hide" is visibly offered */
+.tour-chat[aria-expanded="true"] { background: #F26522; border-color: #F26522; color: #07101f; }
 .tour-exit { margin-left: auto; }
 /* M3: journey road map — dot per beat, chapter gap as a wider margin */
 .tour-road {
