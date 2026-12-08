@@ -18,6 +18,7 @@ const labels = isTa
       placeholder: "K2Labs பற்றி கேளுங்கள்...",
       send: "அனுப்பு",
       close: "மூடு",
+      minimize: "சிறிதாக்கு",
     }
   : {
       toggle: "Ask K2Labs",
@@ -26,6 +27,7 @@ const labels = isTa
       placeholder: "Ask about K2Labs, labs, tracks, or enrollment...",
       send: "Send",
       close: "Close",
+      minimize: "Minimize",
     };
 ---
 
@@ -37,6 +39,7 @@ const labels = isTa
         <span class="ai-chip" title={isTa ? "AI உதவியாளர்" : "AI assistant"}>AI</span>
       </span>
       <small>{labels.subtitle}</small>
+      <button type="button" class="chat-min" aria-expanded="true" title={labels.minimize}>–</button>
     </div>
     <div class="chat-log" aria-live="polite"></div>
     <div class="chat-status">Model loads on first question.</div>
@@ -47,4 +50,4 @@ const labels = isTa
   </section>
 </div>
 
-<script type="module" src={`${base}/chat/chat.js?v=2027.2`}></script>
+<script type="module" src={`${base}/chat/chat.js?v=2027.3`}></script>

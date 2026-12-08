@@ -45,7 +45,24 @@
   color: #F5F3EE;
   font-weight: 800;
 }
-.chat-head small { color: #9ca3af; font-weight: 600; }
+.chat-head small { color: #9ca3af; font-weight: 600; margin-right: auto; }
+.chat-min {
+  background: none;
+  border: 0;
+  color: #F5F3EE;
+  font: 800 15px/1 "Nunito", "Noto Sans Tamil", system-ui, sans-serif;
+  cursor: pointer;
+  padding: 5px 9px;
+  border-radius: 8px;
+}
+.chat-min:hover { background: rgba(245, 243, 238, 0.14); }
+.chat-min:focus-visible { outline: 2px solid #F26522; outline-offset: 2px; }
+/* minimized: head bar only */
+.chat-panel.min .chat-log,
+.chat-panel.min .chat-status,
+.chat-panel.min .chat-form { display: none; }
+.chat-panel.min .chat-head { border-bottom: 0; }
+.chat-panel.min .chat-head small { display: none; }
 .chat-log {
   max-height: 260px;
   min-height: 0; /* let the log shrink inside the flex column */
@@ -92,6 +109,7 @@
 @media (pointer: coarse) {
   .chat-toggle { min-height: 44px; }
   .chat-form input, .chat-form button { min-height: 44px; }
+  .chat-min { min-height: 40px; min-width: 40px; }
 }
 /* short viewports: keep the whole panel on screen above the dock */
 @media (max-height: 480px) {

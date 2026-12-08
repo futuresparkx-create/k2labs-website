@@ -32,6 +32,8 @@ const L = isTa
       stErr: "மாதிரி கிடைக்கவில்லை — தளத் தகவல்களில் இருந்து பதில்.",
       more: "மேலும்",
       less: "சுருக்கு",
+      min: "சிறிதாக்கு",
+      unmin: "விரிவாக்கு",
       retry: "மீண்டும் முயற்சி",
       refine: "வேறுவிதமாகக் கேளுங்கள்",
       errTitle: "பதில் தரவில்லை.",
@@ -53,6 +55,8 @@ const L = isTa
       stErr: "Model unavailable — answered from the knowledge base.",
       more: "More",
       less: "Less",
+      min: "Minimize",
+      unmin: "Expand",
       retry: "Retry",
       refine: "Ask differently",
       errTitle: "No answer this time.",
@@ -332,10 +336,26 @@ async function ask(query) {
   }
 }
 
+// Minimize: collapse the panel to its head bar (title + expand button)
+// so the answer log can be glanced past without closing the chat.
+const minBtn = panel.querySelector(".chat-min");
+const setChatMin = (min, focus) => {
+  panel.classList.toggle("min", min);
+  if (minBtn) {
+    minBtn.textContent = min ? "▴" : "–";
+    minBtn.setAttribute("aria-expanded", String(!min));
+    minBtn.title = min ? L.unmin : L.min;
+  }
+  if (focus && !min) input.focus();
+};
+minBtn?.addEventListener("click", () => setChatMin(!panel.classList.contains("min"), true));
+if (minBtn) minBtn.title = L.min;
+
 // Open/close: the tour toolbar's 💬 button dispatches k2-chat-toggle;
 // a legacy .chat-toggle bubble still works when present.
 const setChatOpen = (open) => {
   panel.hidden = !open;
+  if (open && panel.classList.contains("min")) setChatMin(false);
   toggle?.setAttribute("aria-expanded", String(open));
   document.querySelector(".tour-chat")?.setAttribute("aria-expanded", String(open));
   if (open) {
